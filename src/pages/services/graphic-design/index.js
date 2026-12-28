@@ -1,0 +1,1 @@
+export { GraphicDesignPage } from './GraphicDesignPage'

@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-heading: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+
+  --color-brand-cyan: #06b6d4;
+  --color-brand-blue: #0070f3;
+  --color-brand-indigo: #4353ff;
+  --color-brand-purple: #9333ea;
+  --color-brand-dark: #0b1120;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-wave-reveal,
+  .animate-hero-part,
+  .animate-pravaah-wave,
+  .animate-pravaah-drift {
+    animation: none;
+  }
+}
+
+@keyframes hero-assemble {
+  0% {
+    opacity: 0;
+    transform: translate(var(--from-x, 0px), var(--from-y, 0px))
+      scale(var(--from-scale, 1))
+      rotate(var(--from-rotate, 0deg));
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+}
+
+.animate-hero-part {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hero-assemble 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pravaah-wave {
+  0% {
+    opacity: 0;
+    transform: translate(var(--wave-x, -56px), var(--wave-y, 32px))
+      scale(var(--wave-sx, 0.48), var(--wave-sy, 0.72));
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1, 1);
+  }
+}
+
+.animate-pravaah-wave {
+  transform-box: fill-box;
+  transform-origin: left bottom;
+  animation: pravaah-wave 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pravaah-drift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(var(--drift-x, 4px), var(--drift-y, -6px));
+    opacity: 0.82;
+  }
+}
+
+.animate-pravaah-drift {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pravaah-drift var(--drift-duration, 4.4s) ease-in-out infinite;
+}
+
+@keyframes wave-reveal {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.4;
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+}
+
+.animate-wave-reveal {
+  animation: wave-reveal 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}

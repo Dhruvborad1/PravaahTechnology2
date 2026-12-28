@@ -1,0 +1,6 @@
+export { GraphicDesignPage } from './graphic-design'
+export { MobileAppDevelopmentPage } from './mobile-app-development'
+export { SeoMarketingPage } from './seo-marketing'
+export { ServicesPage } from './ServicesPage'
+export { VideoEditingPage } from './video-editing'
+export { WebDesignDevelopmentPage } from './web-design-development'
