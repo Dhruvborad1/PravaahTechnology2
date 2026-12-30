@@ -7,6 +7,7 @@ import {
 import { useInView } from '../../../hooks/useInView'
 import { cn } from '../../../utils/cn'
 import { Container } from '../../common/Container'
+import { FilterTabBar } from '../../common/FilterTabBar'
 import { WorkProjectCard } from './WorkProjectCard'
 
 /**
@@ -42,36 +43,15 @@ export function WorkShowcaseSection() {
           </p>
         </div>
 
-        {/* Category Filter Pills */}
-        <div
-          role="tablist"
-          aria-label="Filter projects by service"
-          className={cn(
-            'mt-7 flex flex-wrap items-center gap-2.5 transition-all duration-700 ease-out sm:mt-8 sm:gap-3',
-            isInView ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0',
-          )}
-        >
-          {WORK_FILTER_CATEGORIES.map((category) => {
-            const isSelected = activeFilter === category.id
-            return (
-              <button
-                key={category.id}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                onClick={() => setActiveFilter(category.id)}
-                className={cn(
-                  'cursor-pointer rounded-full px-5 py-2 text-[13.5px] font-semibold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600',
-                  isSelected
-                    ? 'bg-gradient-to-r from-[#0074ff] via-[#4353ff] to-[#9333ea] text-white shadow-[0_8px_20px_-6px_rgba(67,83,255,0.45)]'
-                    : 'border border-slate-200/90 bg-white text-[#0b1120] hover:border-blue-200 hover:text-[#1d70f5]',
-                )}
-              >
-                {category.label}
-              </button>
-            )
-          })}
-        </div>
+        {/* Category Filter Pills with Sliding Gradient Indicator */}
+        <FilterTabBar
+          items={WORK_FILTER_CATEGORIES}
+          activeId={activeFilter}
+          onChange={setActiveFilter}
+          ariaLabel="Filter projects by service"
+          isInView={isInView}
+          className="mt-7 sm:mt-8"
+        />
 
         {/* Filtered Projects Grid */}
         <div className="mt-8 grid grid-cols-1 gap-8 sm:mt-10 md:grid-cols-3 lg:gap-8">

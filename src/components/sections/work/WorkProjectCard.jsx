@@ -1,3 +1,5 @@
+import { cn } from '../../../utils/cn'
+
 function ProjectPreview({ type }) {
   if (type === 'mobile') {
     return (
@@ -55,18 +57,52 @@ function ProjectPreview({ type }) {
 }
 
 /**
- * Portfolio sample card with minimalist UI preview canvas, category label, title, and summary.
+ * Portfolio sample card with minimalist UI preview canvas or screenshot, category label, title, and summary.
  */
 export function WorkProjectCard({ project }) {
   return (
-    <article className="group flex flex-col">
-      <div className="h-[205px] w-full overflow-hidden rounded-2xl border border-slate-200/60 bg-gradient-to-r from-[#eef6ff] via-[#f2f3ff] to-[#f4eeff] p-6 shadow-[0_2px_12px_rgba(15,23,42,0.03)] transition-all duration-400 ease-out group-hover:-translate-y-1.5 group-hover:border-blue-200/80 group-hover:shadow-[0_16px_34px_-10px_rgba(29,112,245,0.16)] sm:h-[220px] sm:p-7">
-        <ProjectPreview type={project.previewType} />
+    <article className="group relative flex flex-col">
+      <div
+        className={cn(
+          'h-[205px] w-full overflow-hidden rounded-2xl border border-slate-200/60 bg-gradient-to-r from-[#eef6ff] via-[#f2f3ff] to-[#f4eeff] shadow-[0_2px_12px_rgba(15,23,42,0.03)] transition-all duration-400 ease-out group-hover:-translate-y-1.5 group-hover:border-blue-200/80 group-hover:shadow-[0_16px_34px_-10px_rgba(29,112,245,0.16)] sm:h-[220px]',
+          project.image ? 'p-0' : 'p-6 sm:p-7',
+        )}
+      >
+        {project.image ? (
+          <img
+            src={project.image}
+            alt={project.title}
+            loading="lazy"
+            className="h-full w-full object-cover object-top transition-transform duration-400 ease-out group-hover:scale-[1.03]"
+          />
+        ) : (
+          <ProjectPreview type={project.previewType} />
+        )}
       </div>
 
-      <span className="mt-4 text-[12.5px] font-semibold text-[#1d70f5]">{project.category}</span>
+      <div className="mt-4 flex items-center justify-between gap-2">
+        <span className="text-[12.5px] font-semibold text-[#1d70f5]">{project.category}</span>
+        {project.href && (
+          <i
+            className="fa-solid fa-arrow-up-right-from-square text-[12px] text-slate-400 transition-colors duration-200 group-hover:text-[#1d70f5]"
+            aria-hidden="true"
+          />
+        )}
+      </div>
+
       <h3 className="mt-1 font-heading text-[17px] font-bold tracking-[-0.01em] text-[#0b1120] transition-colors duration-300 group-hover:text-[#0052cc] sm:text-[18px]">
-        {project.title}
+        {project.href ? (
+          <a
+            href={project.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
+          >
+            {project.title}
+          </a>
+        ) : (
+          project.title
+        )}
       </h3>
       <p className="mt-1 text-[14px] leading-relaxed text-slate-500">{project.description}</p>
     </article>

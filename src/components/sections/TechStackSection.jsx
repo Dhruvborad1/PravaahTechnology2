@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import {
   TECH_CATEGORIES,
   TECH_STACK_CONTENT,
@@ -7,6 +7,7 @@ import {
 import { useInView } from '../../hooks/useInView'
 import { cn } from '../../utils/cn'
 import { Container } from '../common/Container'
+import { FilterTabBar } from '../common/FilterTabBar'
 import { ToolLogo } from '../common/ToolLogo'
 
 /**
@@ -14,39 +15,7 @@ import { ToolLogo } from '../common/ToolLogo'
  */
 export function TechStackSection() {
   const [activeCategory, setActiveCategory] = useState('web')
-  const [indicator, setIndicator] = useState(null)
   const [sectionRef, isInView] = useInView({ threshold: 0.15 })
-  const tabListRef = useRef(null)
-  const tabRefs = useRef({})
-
-  const measureIndicator = useCallback((categoryId) => {
-    const activeButton = tabRefs.current[categoryId]
-    if (!activeButton) return
-
-    setIndicator({
-      left: activeButton.offsetLeft,
-      top: activeButton.offsetTop,
-      width: activeButton.offsetWidth,
-      height: activeButton.offsetHeight,
-    })
-  }, [])
-
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => measureIndicator(activeCategory))
-
-    const tabListEl = tabListRef.current
-    if (!tabListEl || typeof ResizeObserver === 'undefined') {
-      return () => cancelAnimationFrame(frame)
-    }
-
-    const observer = new ResizeObserver(() => measureIndicator(activeCategory))
-    observer.observe(tabListEl)
-
-    return () => {
-      cancelAnimationFrame(frame)
-      observer.disconnect()
-    }
-  }, [activeCategory, measureIndicator])
 
   const tools = TECH_TOOLS_BY_CATEGORY[activeCategory] ?? TECH_TOOLS_BY_CATEGORY.web
 
@@ -69,55 +38,14 @@ export function TechStackSection() {
         </div>
 
         {/* Service Filter Tabs with Sliding Gradient Pill */}
-        <div
-          ref={tabListRef}
-          role="tablist"
-          aria-label="Service categories"
-          className={cn(
-            'relative mx-auto mt-8 flex w-fit max-w-full flex-wrap items-center justify-center gap-2.5 transition-all duration-700 ease-out sm:gap-3',
-            isInView ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0',
-          )}
-        >
-          {indicator && (
-            <span
-              aria-hidden="true"
-              style={{
-                transform: `translate3d(${indicator.left}px, ${indicator.top}px, 0)`,
-                width: `${indicator.width}px`,
-                height: `${indicator.height}px`,
-              }}
-              className="pointer-events-none absolute top-0 left-0 z-0 rounded-full bg-gradient-to-r from-[#0074ff] via-[#4353ff] to-[#9333ea] shadow-[0_6px_18px_-4px_rgba(67,83,255,0.45)] transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]"
-            />
-          )}
-
-          {TECH_CATEGORIES.map((category) => {
-            const isActive = activeCategory === category.id
-            return (
-              <button
-                key={category.id}
-                ref={(el) => {
-                  tabRefs.current[category.id] = el
-                }}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => setActiveCategory(category.id)}
-                className={cn(
-                  'relative z-10 cursor-pointer rounded-full border px-5 py-2 text-[13.5px] font-semibold transition-colors duration-300 sm:text-[14px]',
-                  isActive
-                    ? cn(
-                        'border-transparent text-white',
-                        !indicator &&
-                          'bg-gradient-to-r from-[#0074ff] via-[#4353ff] to-[#9333ea] shadow-[0_6px_18px_-4px_rgba(67,83,255,0.45)]',
-                      )
-                    : 'border-slate-200/90 bg-transparent text-[#0b1120] hover:border-slate-300 hover:bg-slate-50/70',
-                )}
-              >
-                {category.label}
-              </button>
-            )
-          })}
-        </div>
+        <FilterTabBar
+          items={TECH_CATEGORIES}
+          activeId={activeCategory}
+          onChange={setActiveCategory}
+          ariaLabel="Service categories"
+          isInView={isInView}
+          className="mx-auto mt-8 justify-center"
+        />
 
         {/* Tools Grid */}
         <div

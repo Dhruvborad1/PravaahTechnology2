@@ -1,3 +1,16 @@
+import {
+  easycalcPreview,
+  gbJewellersFull,
+  gbJewellersPreview,
+  goServicesFull,
+  goServicesPreview,
+  pngwalePreview,
+  swiftMoveFull,
+  swiftMovePreview,
+  textoraPreview,
+  wildpikPreview,
+} from '../assets'
+
 export const OUR_WORK_CONTENT = {
   title: 'Our work',
   ctaLabel: 'See all projects',
@@ -20,6 +33,66 @@ export const WORK_FILTER_CATEGORIES = [
 
 export const WORK_PAGE_PROJECTS = [
   {
+    id: 'wildpik',
+    filterKey: 'web',
+    category: 'Web Development',
+    title: 'Wildpik',
+    description:
+      'A platform to download free high-quality PNG, JPG, vector, clipart, and background images for designers and creators.',
+    image: wildpikPreview,
+    href: 'https://wildpik.com/',
+  },
+  {
+    id: 'pngwale',
+    filterKey: 'web',
+    category: 'Web Development',
+    title: 'PNGWale',
+    description:
+      'Download free transparent PNG images, vectors, clipart and shapes for personal and commercial use.',
+    image: pngwalePreview,
+    href: 'https://pngwale.com/',
+  },
+  {
+    id: 'textora',
+    filterKey: 'web',
+    category: 'Web Development',
+    title: 'Textora',
+    description:
+      "India's smart textile marketplace connecting manufacturers, wholesalers, and buyers. Source from 6,400+ verified Indian mills with live pricing.",
+    image: textoraPreview,
+    href: 'https://textile-weave-elegance.vercel.app/',
+  },
+  {
+    id: 'gb-jewellers',
+    filterKey: 'web',
+    category: 'Web Development',
+    title: 'G B Jewellers',
+    description:
+      'Luxury Jewellery Studio. Handcrafted gold, diamond, and bridal jewellery designed for your most precious moments.',
+    image: gbJewellersPreview,
+    href: gbJewellersFull,
+  },
+  {
+    id: 'swiftmove',
+    filterKey: 'web',
+    category: 'Web Design',
+    title: 'SwiftMove',
+    description:
+      'Reliable Transport. Delivered With Confidence. Safe, fast, and secure logistics solutions tailored to your business needs.',
+    image: swiftMovePreview,
+    href: swiftMoveFull,
+  },
+  {
+    id: 'go-services',
+    filterKey: 'web',
+    category: 'Web Development',
+    title: 'GO Services',
+    description:
+      'A Daily Routine Services & Renovation Company offering Home Cleaning, Beauty & Care, and Bike Service.',
+    image: goServicesPreview,
+    href: goServicesFull,
+  },
+  {
     id: 'local-services-booking',
     filterKey: 'web',
     category: 'Sample: Web',
@@ -28,36 +101,14 @@ export const WORK_PAGE_PROJECTS = [
     previewType: 'web',
   },
   {
-    id: 'online-marketplace',
-    filterKey: 'web',
-    category: 'Sample: Web',
-    title: 'Online marketplace',
-    description: 'List products, search and contact sellers.',
-    previewType: 'web',
-  },
-  {
-    id: 'company-website',
-    filterKey: 'web',
-    category: 'Sample: Web',
-    title: 'Company website',
-    description: 'Services, gallery and enquiry form.',
-    previewType: 'web',
-  },
-  {
-    id: 'food-ordering-app',
+    id: 'easycalc',
     filterKey: 'mobile',
-    category: 'Sample: Mobile app',
-    title: 'Food ordering app',
-    description: 'Menu, cart and order tracking.',
-    previewType: 'mobile',
-  },
-  {
-    id: 'fitness-studio-app',
-    filterKey: 'mobile',
-    category: 'Sample: Mobile app',
-    title: 'Fitness studio app',
-    description: 'Class booking and reminders.',
-    previewType: 'mobile',
+    category: 'Mobile Apps',
+    title: 'EasyCalc',
+    description:
+      'EasyCalc - Quick Calculator is a calculator app that helps you perform the calculations you need in your daily life with a single app. It is very easy to use.',
+    image: easycalcPreview,
+    href: 'https://play.google.com/store/apps/details?id=com.easycalc.quickcalculator',
   },
   {
     id: 'delivery-partner-app',
@@ -141,8 +192,8 @@ export const WORK_PAGE_PROJECTS = [
   },
 ]
 
-export const OUR_WORK_PROJECTS = [
-  WORK_PAGE_PROJECTS[0],
-  WORK_PAGE_PROJECTS[3],
-  WORK_PAGE_PROJECTS[9],
-]
+const HOME_WORK_ORDER = ['wildpik', 'pngwale', 'easycalc']
+
+export const OUR_WORK_PROJECTS = HOME_WORK_ORDER.map((id) =>
+  WORK_PAGE_PROJECTS.find((project) => project.id === id),
+).filter(Boolean)
